@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>KEDİ MOTOR — Sahil Kaçışı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud" id="hud">
+ <div class="top">
+  <div class="statrow">
+   <div class="pill stat"><small>Hız</small><b><span id="speed">0</span> <small style="display:inline">km/s</small></b></div>
+   <div class="pill stat"><small>Mesafe</small><b id="distance">0 m</b></div>
+   <div class="pill stat"><small>Jeton</small><b id="coins">0</b></div><div class="pill stat"><small>Can</small><b id="lives">❤❤❤</b></div><div class="pill stat"><small>Skor</small><b id="score">0</b></div><div class="pill stat"><small>Nitro</small><b id="nitro">%50</b></div>
+  </div>
+  <div style="display:flex;gap:7px;pointer-events:auto">
+   <button class="iconbtn" id="sound" aria-label="Ses">♫</button>
+   <button class="iconbtn" id="pause" aria-label="Duraklat">Ⅱ</button>
+  </div>
+ </div>
+</div>
+<div id="controls">
+ <div class="cluster">
+  <button class="control" data-key="leanL"><span>↶</span>YATIR</button>
+  <button class="control" data-key="leanR"><span>↷</span>YATIR</button>
+ </div>
+ <div class="cluster">
+  <button class="control jump" data-key="jump"><span>⤒</span>ZIPLA</button>
+  <button class="control nitro" data-key="nitro"><span>⚡</span>NİTRO</button>
+  <button class="control brake" data-key="brake"><span>▾</span>FREN</button>
+  <button class="control gas" data-key="gas"><span>▲</span>GAZ</button>
+ </div>
+</div>
+<div id="toast"></div><div id="progress">DENGEYİ KORU • RAMPLARDAN UÇ • JETON TOPLA</div>
+
+<div class="overlay" id="menu">
+ <div class="panel">
+  <div class="hero"><img id="coupleHero" alt="Motorcu çift"><div class="heroTitle"><div class="kicker">2D MOTOR MACERASI</div><h1>KEDİ<br>MOTOR</h1></div></div>
+  <p>Şehrin sahil yolunda direksiyonda kocaman gözlü bir kedi var! Gazla hızlan, frenle kontrol et, virajlarda motoru yatır ve rampalardan uç. Düşmeden mümkün olduğunca uzağa git.</p>
+  <div class="features">
+   <div class="feature"><b>🏁 Sonsuz yol</b><small>Her tur farklı engeller</small></div>
+   <div class="feature"><b>🪙 Jeton avı</b><small>Rekorunu geliştir</small></div>
+   <div class="feature"><b>📱 Her cihaz</b><small>Dokunmatik + klavye</small></div>
+  </div>
+  <div class="actions"><button class="btn" id="start">MOTORA ATLA ▶</button><button class="btn secondary" id="how">NASIL OYNANIR?</button></div>
+  <div class="help" id="howText">PC: A/D veya ←/→ ile denge, W/↑ gaz, S/↓ fren, Boşluk zıpla, Shift/N nitro. Koni ve kutuların üstünden zıpla, jeton topladıkça nitro dolar. Mobil: ekrandaki tuşları basılı tut. Havada doğru açıyla iniş yapmaya çalış!</div>
+ </div>
+</div>
+<div class="overlay hidden" id="pausePanel"><div class="panel" style="max-width:390px;text-align:center"><div class="kicker">BİR NEFES AL</div><h1>PAUSE</h1><p>Motor hazır bekliyor. Devam etmek için aşağıya dokun.</p><div class="actions"><button class="btn" id="resume">DEVAM ET</button><button class="btn secondary" id="restartPause">BAŞTAN</button></div></div></div>
+<div class="overlay hidden" id="over"><div class="panel" style="max-width:420px;text-align:center"><div class="kicker">KEDİ ASFALTI ÖPTÜ</div><h1>OYUN BİTTİ</h1><p id="result">Bu turda güzel gittin!</p><div class="features"><div class="feature"><b id="finalDist">0 m</b><small>Mesafe</small></div><div class="feature"><b id="finalCoins">0</b><small>Jeton</small></div><div class="feature"><b id="best">0 m</b><small>Rekor</small></div></div><div class="actions"><button class="btn" id="again">TEKRAR DENE ↻</button><button class="btn secondary" id="home">ANA MENÜ</button></div></div></div>
+
+<script src="game.js"></script>
+</body>
+</html>

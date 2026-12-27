@@ -1,0 +1,12 @@
+KEDİ MOTOR — Sahil Kaçışı
+
+Çalıştırma: ZIP dosyasını klasöre çıkarın, index.html dosyasını tarayıcıda açın.
+
+Dosyalar:
+  index.html               ekranlar ve düğmeler
+  style.css                görünüm
+  game.js                  oyun kodu
+  assets/kedi.webp         kedi fotoğrafı
+  assets/motorcular.webp   arka plan fotoğrafı
+
+Kontroller: W/↑ gaz, S/↓ fren, A-D yatır, Boşluk zıpla, Shift/N nitro.
